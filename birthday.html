@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 22nd Birthday พี่! 🎉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+        
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .envelope {
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .paper {
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(800px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-200 via-yellow-100 to-cyan-200 min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="max-w-2xl mx-auto p-4 w-full">
+        <!-- Envelope -->
+        <div id="envelope" class="envelope bg-white rounded-3xl shadow-2xl p-8 md:p-12 cursor-pointer relative mx-auto max-w-lg">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-3 mb-6">
+                    <i class="fa-solid fa-envelope text-6xl text-pink-500"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl title-font text-pink-600 mb-2">ถึง พี่ที่รัก</h1>
+                <p class="text-lg text-gray-600">กดเปิดจดหมายได้เลยนะครับ/ค่ะ 💌</p>
+                <div class="mt-8 text-6xl">🎂</div>
+            </div>
+            
+            <!-- Seal -->
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center shadow-inner border-4 border-white text-2xl">
+                22
+            </div>
+        </div>
+
+        <!-- Letter -->
+        <div id="letter" class="paper hidden bg-white rounded-2xl p-8 md:p-12 max-w-lg mx-auto -mt-8 relative">
+            <div class="absolute -top-6 right-6 text-4xl">💖</div>
+            
+            <div class="text-center mb-8">
+                <h2 class="text-5xl title-font text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-yellow-500">Happy 22nd Birthday!</h2>
+                <p class="text-xl text-pink-600 mt-2">สุขสันต์วันเกิดปีที่ 22 พี่นะครับ/ค่ะ 🎉</p>
+            </div>
+
+            <div class="prose prose-lg text-gray-700 leading-relaxed">
+                <p>พี่ครับ/ค่ะ,</p>
+                <p>วันนี้เป็นวันพิเศษมาก ๆ เลยนะครับ เพราะพี่อายุครบ 22 ปีแล้ว! 🎂</p>
+                <p>ขอบคุณที่เป็นพี่ที่ดี ที่คอยให้คำแนะนำ ช่วยเหลือ และทำให้วันทำงานสนุกขึ้นตลอดมา ครับ/ค่ะ</p>
+                <p>ขอให้ปีนี้พี่มีความสุขเยอะ ๆ สุขภาพแข็งแรง งานราบรื่น และประสบความสำเร็จในทุกสิ่งที่ตั้งใจนะครับ</p>
+                <p class="text-center my-8 text-3xl">✨ ขอให้พี่มีความสุขทุกวัน ✨</p>
+                <p class="text-right">จาก น้องที่ห่วงใย ❤️</p>
+            </div>
+
+            <!-- Decorations -->
+            <div class="flex justify-center gap-6 text-4xl mt-10">
+                <span>🎈</span>
+                <span>🎁</span>
+                <span>🌟</span>
+            </div>
+
+            <button onclick="closeLetter()" 
+                    class="mt-8 w-full bg-gradient-to-r from-pink-500 to-yellow-500 text-white py-4 rounded-2xl font-semibold text-lg hover:brightness-110 transition">
+                ปิดจดหมาย 💌
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating balloons -->
+    <div class="fixed bottom-10 left-10 text-6xl opacity-30 pointer-events-none hidden md:block">🎈</div>
+    <div class="fixed bottom-20 right-12 text-5xl opacity-30 pointer-events-none hidden md:block animate-bounce">🎉</div>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            // Already loaded via CDN
+        }
+
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+
+        envelope.addEventListener('click', () => {
+            envelope.style.transform = 'scale(0.8) translateY(-50px)';
+            envelope.style.opacity = '0';
+            
+            setTimeout(() => {
+                envelope.classList.add('hidden');
+                letter.classList.remove('hidden');
+                letter.style.transform = 'translateY(30px)';
+                letter.style.opacity = '0';
+                
+                setTimeout(() => {
+                    letter.style.transform = 'translateY(0)';
+                    letter.style.opacity = '1';
+                    launchConfetti();
+                }, 100);
+            }, 600);
+        });
+
+        function closeLetter() {
+            letter.style.transform = 'scale(0.9) translateY(100px)';
+            letter.style.opacity = '0';
+            
+            setTimeout(() => {
+                letter.classList.add('hidden');
+                envelope.classList.remove('hidden');
+                envelope.style.transform = 'scale(1) translateY(0)';
+                envelope.style.opacity = '1';
+            }, 800);
+        }
+
+        // Confetti function
+        function launchConfetti() {
+            const colors = ['#f472b6', '#fbbf24', '#67e8f9', '#a78bfa', '#f87171'];
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                confetti.style.opacity = Math.random() + 0.5;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 6000);
+            }
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape" && !letter.classList.contains('hidden')) {
+                closeLetter();
+            }
+        });
+
+        // Mobile friendly touch
+        document.addEventListener('touchstart', function(){}, {passive: true});
+
+        // Auto show hint
+        setTimeout(() => {
+            if (!letter.classList.contains('hidden')) return;
+            envelope.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                envelope.style.transform = 'scale(1)';
+            }, 300);
+        }, 1500);
+    </script>
+</body>
+</html>
